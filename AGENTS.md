@@ -66,7 +66,7 @@ Each of these broke the installed product without failing the build:
 ## Current status and handoff (2026-12-06)
 
 - **Verified:** solution build with 0 warnings, 21/21 tests, locked restore. Setup built with `dotnet publish` opens, passes its payload check, and installed successfully on the dev machine (Windows 11 build 26300). The service is running as LocalService from `C:\Program Files\MonitorHub\Engine`, the app connects over the pipe, and both databases are being written.
-- **Git:** the WiX-to-WPF installer switch, the new pages/integrations and the fixes above are committed on branch `wpf-installer-and-integrations` (on top of `54b8f3b` "Second commit"). They are not merged into `main` yet. Start new work from that branch, or merge it first.
+- **Git:** the WiX-to-WPF installer switch, the new pages/integrations and the fixes above are committed and merged into `main` (commit `85e634b`). Start new work from `main`.
 
 Open items, roughly by priority:
 
