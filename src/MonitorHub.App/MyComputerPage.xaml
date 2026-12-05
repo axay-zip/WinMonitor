@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="MonitorHub_App.MyComputerPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="OnLoaded" Unloaded="OnUnloaded">
+  <ScrollViewer>
+    <StackPanel Padding="24" Spacing="16">
+      <StackPanel Spacing="4"><TextBlock Text="My Computer" Style="{StaticResource TitleLargeTextBlockStyle}"/><TextBlock Text="Live readings from this Windows computer. Sensor access depends on your hardware and may require additional permission." Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
+      <TextBlock x:Name="ProviderStatus" Text="Starting local collector…" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+      <ItemsControl ItemsSource="{x:Bind Metrics, Mode=OneWay}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid MaximumRowsOrColumns="3" Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate x:DataType="local:MetricCard" xmlns:local="using:MonitorHub_App">
+          <Border Width="280" MinHeight="104" Margin="0,0,12,12" Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="7"><TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{x:Bind DisplayValue}" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="{x:Bind Detail}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/></StackPanel>
+          </Border>
+        </DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Border Padding="18" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+        <StackPanel Spacing="8"><TextBlock Text="CPU utilization · recent samples" FontSize="18" FontWeight="SemiBold"/><Canvas x:Name="CpuChart" Height="130"/></StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

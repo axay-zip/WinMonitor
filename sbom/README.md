@@ -1,3 +1,11 @@
 # Software bill of materials
 
-`NuGet.spdx.json` is an SPDX 2.3 inventory generated from the exact restored direct and transitive NuGet graph for Phase 1 on 2026-12-05. It includes application, build-tool, SDK reference pack, and test dependencies. `NOASSERTION` entries are intentionally unresolved; see [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) and `../licenses/` before redistribution. This package graph is not a final file-level inventory of the self-contained Windows App SDK payload or .NET runtime.
+`NuGet.spdx.json` records the exact direct and transitive NuGet package versions found in every checked-in `packages.lock.json` for the app, provider, service, tests, and WiX projects. `NOASSERTION` and **VERIFY** entries are intentionally unresolved from package metadata; see [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) and `../licenses/` before redistribution.
+
+Regenerate on Windows after restore with:
+
+```powershell
+./tools/Generate-Sbom.ps1
+```
+
+This package graph is not a file-level inventory of the self-contained app/service publish folders or final installer. Validate the binary payload separately before a public release.

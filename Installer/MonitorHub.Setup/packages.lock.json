@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "native,Version=v0.0": {
+      "WixToolset.BootstrapperApplications.wixext": {
+        "type": "Direct",
+        "requested": "[6.0.2, )",
+        "resolved": "6.0.2",
+        "contentHash": "/XYG3naW7A9Gpo9VUp7/oG1OmuaLys/Wm1kaBUXuhjd6tYWsBZYi5ymQKjfICfyNTcu3Q0AEuS0zFEvyNh2V5Q=="
+      }
+    }
+  }
+}

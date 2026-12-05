@@ -1,15 +1,65 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.Collections.ObjectModel;
+using MonitorHub.Core.Monitoring;
+using MonitorHub.Core.Persistence;
 
 namespace MonitorHub_App;
 
 public sealed partial class OverviewPage : Page
 {
+    private readonly DispatcherTimer refreshTimer = new() { Interval = TimeSpan.FromSeconds(15) };
+    public ObservableCollection<DashboardCard> Cards { get; } = [];
+
     public OverviewPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => UpdateResponsiveLayout(PageContent.ActualWidth);
+        WidgetList.ItemsSource = Cards;
+        Loaded += OnLoaded;
+        Unloaded += (_, _) => refreshTimer.Stop();
+        refreshTimer.Tick += async (_, _) => await RefreshWidgetsAsync();
     }
+
+    private async void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        UpdateResponsiveLayout(PageContent.ActualWidth);
+        await RefreshWidgetsAsync();
+        refreshTimer.Start();
+    }
+
+    private async Task RefreshWidgetsAsync()
+    {
+        try
+        {
+            var layout = await App.DashboardLayoutStore.ListAsync();
+            var samples = await App.MetricHistoryStore.ReadRecentAsync(Environment.MachineName);
+            var latest = samples.GroupBy(metric => metric.Name).ToDictionary(group => group.Key, group => group.Last());
+            var events = await EngineIpcClient.GetAlertEventsAsync() ?? await App.AlertRuleStore.ListEventsAsync();
+            var activeAlerts = events.Count(item => item.RecoveredUtc is null);
+            Cards.Clear();
+            foreach (var widget in layout.Where(item => item.Enabled))
+            {
+                var card = widget.Id switch
+                {
+                    "cpu" => MetricCardFor(widget, latest, "CPU utilization"),
+                    "memory" => MetricCardFor(widget, latest, "Memory utilization"),
+                    "temperatures" => new DashboardCard(widget.Title, latest.Values.LastOrDefault(m => m.Category.Contains("Cpu", StringComparison.OrdinalIgnoreCase) && m.Name.Contains("Temperature", StringComparison.OrdinalIgnoreCase)) is { } temperature ? Format(temperature) : "No sensor exposed", "LibreHardwareMonitor reports only sensors supported by this computer."),
+                    "cpu-history" => new DashboardCard(widget.Title, $"{samples.Count(m => m.Name == "CPU utilization" && m.Status == MetricStatus.Available)} samples", "Locally stored history"),
+                    "storage" => new DashboardCard(widget.Title, latest.Values.LastOrDefault(m => m.Name.StartsWith("Storage ", StringComparison.Ordinal)) is { } storage ? Format(storage) : "No fixed drives", "Latest fixed-drive utilization"),
+                    "alerts" => new DashboardCard(widget.Title, activeAlerts.ToString(), activeAlerts == 0 ? "No active alerts" : "Unrecovered alert events"),
+                    _ => new DashboardCard(widget.Title, "Unavailable", "Unknown widget type")
+                };
+                Cards.Add(card);
+            }
+            WidgetEmpty.Visibility = Cards.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        catch { WidgetEmpty.Text = "Dashboard data is temporarily unavailable."; WidgetEmpty.Visibility = Visibility.Visible; }
+    }
+
+    private static DashboardCard MetricCardFor(DashboardWidget widget, Dictionary<string, Metric> latest, string name) =>
+        latest.TryGetValue(name, out var metric) ? new DashboardCard(widget.Title, Format(metric), metric.Status == MetricStatus.Available ? $"Updated {metric.Timestamp.LocalDateTime:t}" : metric.Status.ToString()) : new DashboardCard(widget.Title, "Not collected", "Open My Computer to start local sampling.");
+
+    private static string Format(Metric metric) => metric.Status == MetricStatus.Available && metric.Value is double value ? $"{value:0.##} {metric.Unit}".Trim() : metric.Status.ToString();
 
     private void OnPageSizeChanged(object sender, SizeChangedEventArgs args) => UpdateResponsiveLayout(args.NewSize.Width);
 
@@ -38,4 +88,13 @@ public sealed partial class OverviewPage : Page
             }
         }
     }
+}
+
+public sealed class DashboardCard
+{
+    public string Title { get; set; } = "";
+    public string Value { get; set; } = "";
+    public string Detail { get; set; } = "";
+    public DashboardCard() { }
+    public DashboardCard(string title, string value, string detail) { Title = title; Value = value; Detail = detail; }
 }

@@ -22,6 +22,13 @@
                     <ToggleSwitch Grid.Column="1" OnContent="On" OffContent="Off" IsOn="{x:Bind ViewModel.IsDarkThemeEnabled, Mode=TwoWay}" AutomationProperties.Name="Dark theme" VerticalAlignment="Center" MinWidth="100" />
                 </Grid>
             </Border>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4"><TextBlock Text="Metric history retention" FontSize="17" FontWeight="SemiBold"/><TextBlock Text="Automatically remove older samples. Choose 1 to 365 days; 30 days is the default." Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10"><NumberBox x:Name="RetentionDaysBox" Header="Days" Minimum="1" Maximum="365" SpinButtonPlacementMode="Compact" Width="160"/><Button Content="Save retention" Click="OnSaveRetention" VerticalAlignment="Bottom"/></StackPanel>
+                    <TextBlock x:Name="RetentionStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
             <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
         </StackPanel>
     </ScrollViewer>

@@ -22,4 +22,12 @@ jobs:
       - name: Build
         run: dotnet build MonitorHub.sln -c Release -p:Platform=x64 --no-restore
       - name: Test
-        run: dotnet test tests/MonitorHub.Core.Tests/MonitorHub.Core.Tests.csproj -c Release --no-restore
+        run: dotnet test MonitorHub.sln -c Release -p:Platform=x64 --no-build --no-restore
+      - name: Build installer
+        run: dotnet build Installer/MonitorHub.Setup/MonitorHub.Setup.wixproj -c Release -p:RestoreLockedMode=true
+      - name: Upload unsigned setup bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonitorHub-Setup-unsigned
+          path: Installer/MonitorHub.Setup/bin/Release/MonitorHub-Setup.exe
+          if-no-files-found: error

@@ -22,6 +22,11 @@ public sealed partial class MainPage : Page
         if (args.InvokedItemContainer?.Tag is not string tag) return;
 
         if (tag == "overview") ContentFrame.Navigate(typeof(OverviewPage));
+        else if (tag == "computer") ContentFrame.Navigate(typeof(MyComputerPage));
+        else if (tag == "devices") ContentFrame.Navigate(typeof(SnmpDevicesPage));
+        else if (tag == "history") ContentFrame.Navigate(typeof(HistoryPage));
+        else if (tag == "alerts") ContentFrame.Navigate(typeof(AlertsPage));
+        else if (tag == "dashboards") ContentFrame.Navigate(typeof(DashboardsPage));
         else if (tag == "settings") ContentFrame.Navigate(typeof(SettingsPage));
         else ContentFrame.Navigate(typeof(PlaceholderPage), args.InvokedItem?.ToString() ?? "Section");
     }

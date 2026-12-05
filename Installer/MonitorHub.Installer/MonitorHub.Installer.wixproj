@@ -1,0 +1,18 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <AppPublishDir>$(MSBuildProjectDirectory)\payload\app</AppPublishDir>
+    <EnginePublishDir>$(MSBuildProjectDirectory)\payload\engine</EnginePublishDir>
+    <OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\</OutputPath>
+    <OutputName>MonitorHub-Product</OutputName>
+    <SuppressValidation>true</SuppressValidation>
+    <DefineConstants>AppPublishDir=$(AppPublishDir);EnginePublishDir=$(EnginePublishDir)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" /></ItemGroup>
+  <Target Name="PublishMonitorHubPayload" BeforeTargets="CoreCompile">
+    <MakeDir Directories="$(AppPublishDir);$(EnginePublishDir)" />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\..\src\MonitorHub.App\MonitorHub.App.csproj&quot; -c $(Configuration) -p:Platform=x64 -r win-x64 --self-contained true -p:PublishTrimmed=false -o &quot;$(AppPublishDir)&quot;" />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\..\src\MonitorHub.Engine\MonitorHub.Engine.csproj&quot; -c $(Configuration) -p:Platform=x64 -r win-x64 --self-contained true -p:PublishTrimmed=false -o &quot;$(EnginePublishDir)&quot;" />
+  </Target>
+</Project>

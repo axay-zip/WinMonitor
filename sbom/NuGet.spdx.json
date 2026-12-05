@@ -2,736 +2,2466 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "MonitorHub Phase 1 NuGet SBOM",
-  "documentNamespace": "https://example.invalid/MonitorHub/spdx/phase1-2026-12-05",
+  "name": "MonitorHub locked NuGet dependency graph",
+  "documentNamespace": "urn:monitorhub:spdx:nuget:2026-12-05",
   "creationInfo": {
     "created": "2026-12-05T00:00:00Z",
     "creators": [
-      "Tool: .NET SDK 10.0.404 package list and repository inventory"
+      "Tool: PowerShell lockfile inventory"
     ]
   },
   "packages": [
     {
-      "SPDXID": "SPDXRef-Package-e5d2eff53b4e4eb99b7e2208be77257f",
+      "name": "BlackSharp.Core",
+      "SPDXID": "SPDXRef-Package-BlackSharp.Core-1.0.7",
+      "versionInfo": "1.0.7",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "A framework to eliminate duplicate code across projects. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/BlackSharp.Core@1.0.7"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/Blacktempel/BlackSharp. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
       "name": "CommunityToolkit.Mvvm",
+      "SPDXID": "SPDXRef-Package-CommunityToolkit.Mvvm-8.4.2",
       "versionInfo": "8.4.2",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/communitytoolkit.mvvm/8.4.2/communitytoolkit.mvvm.8.4.2.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "This package includes a .NET MVVM library with helpers such as: - ObservableObject: a base class for objects implementing the INotifyPropertyChanged interface. - ObservableRecipient: a base class for observable objects with support for the IMessenger service. - ObservableValidator: a base class for objects implementing the INotifyDataErrorInfo interface. - RelayCommand: a simple delegate command implementing the ICommand interface. - AsyncRelayCommand: a delegate command supporting asynchronous operations and cancellation. - WeakReferenceMessenger: a messaging system to exchange messages through different loosely-coupled objects. - StrongReferenceMessenger: a high-performance messaging system that trades weak references for speed. - Ioc: a helper class to configure dependency injection service containers. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/CommunityToolkit.Mvvm@8.4.2",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/CommunityToolkit.Mvvm@8.4.2"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/CommunityToolkit/dotnet. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-160a494f62bf43e7a17118c17623e5cc",
       "name": "coverlet.collector",
+      "SPDXID": "SPDXRef-Package-coverlet.collector-6.0.4",
       "versionInfo": "6.0.4",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/coverlet.collector/6.0.4/coverlet.collector.6.0.4.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Coverlet is a cross platform code coverage library for .NET, with support for line, branch and method coverage. [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/coverlet.collector@6.0.4",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/coverlet.collector@6.0.4"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/coverlet-coverage/coverlet. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-97e6d0ef5b69486d9382aab081e60e8d",
+      "name": "DiskInfoToolkit",
+      "SPDXID": "SPDXRef-Package-DiskInfoToolkit-1.1.2",
+      "versionInfo": "1.1.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "A toolkit for accessing disk data. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/DiskInfoToolkit@1.1.2"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/Blacktempel/DiskInfoToolkit. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "HidSharp",
+      "SPDXID": "SPDXRef-Package-HidSharp-2.6.4",
+      "versionInfo": "2.6.4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "HIDSharp is a cross-platform .NET wrapper for Windows, MacOS, and Linux (hidraw) USB HID APIs. It can interface with arbitrary USB HID devices as well as read and write raw reports. It also includes cross-platform serial port communications and supports interprocess communication for exclusion of HID devices between programs. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/HidSharp@2.6.4"
+        }
+      ],
+      "comment": "Official project URL: https://software.seekye.com/hidsharp. Package contains license file LICENSE.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Lextm.SharpSnmpLib",
+      "SPDXID": "SPDXRef-Package-Lextm.SharpSnmpLib-12.5.8",
+      "versionInfo": "12.5.8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "#SNMP (SharpSNMP) Library is an open source library for developers who target Microsoft .NET platforms. It's developed in C# and can be used for F#, VB.NET, Oxygene, and more. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Lextm.SharpSnmpLib@12.5.8"
+        }
+      ],
+      "comment": "Official project URL: https://docs.sharpsnmp.com/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "LibreHardwareMonitorLib",
+      "SPDXID": "SPDXRef-Package-LibreHardwareMonitorLib-0.9.6",
+      "versionInfo": "0.9.6",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Monitor the temperature sensors, fan speeds, voltages, load and clock speeds of your computer. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/LibreHardwareMonitorLib@0.9.6"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
       "name": "Microsoft.CodeCoverage",
+      "SPDXID": "SPDXRef-Package-Microsoft.CodeCoverage-17.14.1",
       "versionInfo": "17.14.1",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.codecoverage/17.14.1/microsoft.codecoverage.17.14.1.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Microsoft.CodeCoverage package brings infra for collecting code coverage from vstest.console.exe and \"dotnet test\". [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.CodeCoverage@17.14.1",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.CodeCoverage@17.14.1"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/microsoft/vstest. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-2d453f9ae51240ea8eb570961887addc",
-      "name": "Microsoft.Data.Sqlite.Core",
-      "versionInfo": "10.0.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite.core/10.0.12/microsoft.data.sqlite.core.10.0.12.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-3a938c2a2e684e08ad7efb2353b04df7",
       "name": "Microsoft.Data.Sqlite",
+      "SPDXID": "SPDXRef-Package-Microsoft.Data.Sqlite-10.0.12",
       "versionInfo": "10.0.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite/10.0.12/microsoft.data.sqlite.10.0.12.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Microsoft.Data.Sqlite is a lightweight ADO.NET provider for SQLite. Commonly Used Types: Microsoft.Data.Sqlite.SqliteCommand Microsoft.Data.Sqlite.SqliteConnection Microsoft.Data.Sqlite.SqliteConnectionStringBuilder Microsoft.Data.Sqlite.SqliteDataReader Microsoft.Data.Sqlite.SqliteException Microsoft.Data.Sqlite.SqliteFactory Microsoft.Data.Sqlite.SqliteParameter Microsoft.Data.Sqlite.SqliteTransaction [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.Data.Sqlite@10.0.12"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://docs.microsoft.com/dotnet/standard/data/sqlite/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-81d643daea3746de8d671a83f95e431a",
+      "name": "Microsoft.Data.Sqlite.Core",
+      "SPDXID": "SPDXRef-Package-Microsoft.Data.Sqlite.Core-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Microsoft.Data.Sqlite is a lightweight ADO.NET provider for SQLite. This package does not include a copy of the native SQLite library. Commonly Used Types: Microsoft.Data.Sqlite.SqliteCommand Microsoft.Data.Sqlite.SqliteConnection Microsoft.Data.Sqlite.SqliteConnectionStringBuilder Microsoft.Data.Sqlite.SqliteDataReader Microsoft.Data.Sqlite.SqliteException Microsoft.Data.Sqlite.SqliteFactory Microsoft.Data.Sqlite.SqliteParameter Microsoft.Data.Sqlite.SqliteTransaction [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://docs.microsoft.com/dotnet/standard/data/sqlite/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Implementation of key-value pair based configuration for Microsoft.Extensions.Configuration. Includes the memory configuration provider. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides abstractions of key-value pair based configuration. Interfaces defined in this package are implemented by classes in Microsoft.Extensions.Configuration and other configuration packages. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Binder",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.Binder-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides the functionality to bind an object to data in configuration providers for Microsoft.Extensions.Configuration. This package enables you to represent the configuration data as strongly-typed classes defined in the application code. To bind a configuration, use the Microsoft.Extensions.Configuration.ConfigurationBinder.Get extension method on the IConfiguration object. To use this package, you also need to install a package for the configuration provider, for example, Microsoft.Extensions.Configuration.Json for the JSON provider. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.CommandLine",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.CommandLine-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Command line configuration provider implementation for Microsoft.Extensions.Configuration. This package enables you to read configuration parameters from the command line arguments of your application. You can use CommandLineConfigurationExtensions.AddCommandLine extension method on IConfigurationBuilder to add the command line configuration provider to the configuration builder. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.CommandLine@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.EnvironmentVariables",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.EnvironmentVariables-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Environment variables configuration provider implementation for Microsoft.Extensions.Configuration. This package enables you to read configuration parameters from environment variables. You can use EnvironmentVariablesExtensions.AddEnvironmentVariables extension method on IConfigurationBuilder to add the environment variables configuration provider to the configuration builder. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.EnvironmentVariables@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.FileExtensions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.FileExtensions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides a base class for file-based configuration providers used with Microsoft.Extensions.Configuration and extension methods for configuring them. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.FileExtensions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Json",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.Json-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "JSON configuration provider implementation for Microsoft.Extensions.Configuration. This package enables you to read your application's settings from a JSON file. You can use JsonConfigurationExtensions.AddJsonFile extension method on IConfigurationBuilder to add the JSON configuration provider to the configuration builder. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.Json@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.UserSecrets",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Configuration.UserSecrets-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "User secrets configuration provider implementation for Microsoft.Extensions.Configuration. User secrets mechanism enables you to override application configuration settings with values stored in the local secrets file. You can use UserSecretsConfigurationExtensions.AddUserSecrets extension method on IConfigurationBuilder to add user secrets provider to the configuration builder. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.UserSecrets@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Default implementation of dependency injection for Microsoft.Extensions.DependencyInjection. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Abstractions for dependency injection. Commonly Used Types: Microsoft.Extensions.DependencyInjection.IServiceCollection [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Diagnostics",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Diagnostics-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "This package includes the default implementation of IMeterFactory and additional extension methods to easily register it with the Dependency Injection framework. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Diagnostics@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Diagnostics.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Diagnostic abstractions for Microsoft.Extensions.Diagnostics. Commonly Used Types: Microsoft.Extensions.Diagnostics.Metrics.IMetricsBuilder Microsoft.Extensions.Diagnostics.Metrics.IMetricsListener Microsoft.Extensions.Diagnostics.Metrics.InstrumentRule Microsoft.Extensions.Diagnostics.Metrics.MeterScope Microsoft.Extensions.Diagnostics.Metrics.MetricsBuilderExtensions Microsoft.Extensions.Diagnostics.Metrics.MetricsOptions [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Diagnostics.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.FileProviders.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.FileProviders.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Abstractions of files and directories. Commonly Used Types: Microsoft.Extensions.FileProviders.IDirectoryContents Microsoft.Extensions.FileProviders.IFileInfo Microsoft.Extensions.FileProviders.IFileProvider [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.FileProviders.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.FileProviders.Physical",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.FileProviders.Physical-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "File provider for physical files for Microsoft.Extensions.FileProviders. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.FileProviders.Physical@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.FileSystemGlobbing",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.FileSystemGlobbing-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "File system globbing to find files matching a specified pattern. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.FileSystemGlobbing@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Hosting",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Hosting-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Hosting and startup infrastructures for applications. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Hosting.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Hosting.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Hosting and startup abstractions for applications. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Hosting.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Hosting.WindowsServices",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Hosting.WindowsServices-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": ".NET hosting infrastructure for Windows Services. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Hosting.WindowsServices@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Logging infrastructure default implementation for Microsoft.Extensions.Logging. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.Abstractions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Logging abstractions for Microsoft.Extensions.Logging. Commonly Used Types: Microsoft.Extensions.Logging.ILogger Microsoft.Extensions.Logging.ILoggerFactory Microsoft.Extensions.Logging.ILogger<TCategoryName> Microsoft.Extensions.Logging.LogLevel Microsoft.Extensions.Logging.Logger<T> Microsoft.Extensions.Logging.LoggerMessage Microsoft.Extensions.Logging.Abstractions.NullLogger [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Configuration",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.Configuration-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Configuration support for Microsoft.Extensions.Logging. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.Configuration@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Console",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.Console-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Console logger provider implementation for Microsoft.Extensions.Logging. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Debug",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.Debug-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Debug output logger provider implementation for Microsoft.Extensions.Logging. This logger logs messages to a debugger monitor by writing messages with System.Diagnostics.Debug.WriteLine(). [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.Debug@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.EventLog",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.EventLog-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Windows Event Log logger provider implementation for Microsoft.Extensions.Logging. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.EventLog@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.EventSource",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Logging.EventSource-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "EventSource/EventListener logger provider implementation for Microsoft.Extensions.Logging. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.EventSource@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Options",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides a strongly typed way of specifying and accessing settings using dependency injection. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Options@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Options.ConfigurationExtensions-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides additional configuration specific functionality related to Options. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "Microsoft.Extensions.Primitives",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Primitives shared by framework extensions. Commonly used types include: Commonly Used Types: Microsoft.Extensions.Primitives.IChangeToken Microsoft.Extensions.Primitives.StringValues Microsoft.Extensions.Primitives.StringSegment [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.12"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
       "name": "Microsoft.NET.Test.Sdk",
+      "SPDXID": "SPDXRef-Package-Microsoft.NET.Test.Sdk-17.14.1",
       "versionInfo": "17.14.1",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.net.test.sdk/17.14.1/microsoft.net.test.sdk.17.14.1.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The MSbuild targets and properties for building .NET test projects. [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.NET.Test.Sdk@17.14.1",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.NET.Test.Sdk@17.14.1"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/microsoft/vstest. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-26172facab8b48b7bb08cbb5699f88d9",
       "name": "Microsoft.TestPlatform.ObjectModel",
+      "SPDXID": "SPDXRef-Package-Microsoft.TestPlatform.ObjectModel-17.14.1",
       "versionInfo": "17.14.1",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.objectmodel/17.14.1/microsoft.testplatform.objectmodel.17.14.1.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Microsoft Test Platform Object Model. [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.14.1",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.14.1"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/microsoft/vstest. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-a805324ae2d84599a63a6e7784a409b5",
       "name": "Microsoft.TestPlatform.TestHost",
+      "SPDXID": "SPDXRef-Package-Microsoft.TestPlatform.TestHost-17.14.1",
       "versionInfo": "17.14.1",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.testhost/17.14.1/microsoft.testplatform.testhost.17.14.1.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Testplatform host executes the test using specified adapter. [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.14.1",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.14.1"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/microsoft/vstest. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-03c7928be8ac47848ff591638de415f4",
       "name": "Microsoft.Web.WebView2",
+      "SPDXID": "SPDXRef-Package-Microsoft.Web.WebView2-1.0.3719.77",
       "versionInfo": "1.0.3719.77",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3719.77/microsoft.web.webview2.1.0.3719.77.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The WebView2 control enables you to embed web technologies (HTML, CSS, and JavaScript) in your native applications powered by Microsoft Edge (Chromium). This package is necessary for Win32 C/C++, WPF, and WinForms applications. To learn more about package versions checkout https://aka.ms/wv2-packageversion. To learn best practices checkout: https://aka.ms/wv2-bestpractices. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Web.WebView2@1.0.3719.77",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.Web.WebView2@1.0.3719.77"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'LICENSE.txt'; see licenses/ for Microsoft package terms where applicable."
+      "comment": "Official project URL: https://aka.ms/webview. Package contains license file LICENSE.txt; verify obligations and retain exact text."
     },
     {
-      "SPDXID": "SPDXRef-Package-e82a8010f32747da9bcdb2e1e3c48686",
       "name": "Microsoft.Windows.AI.MachineLearning",
+      "SPDXID": "SPDXRef-Package-Microsoft.Windows.AI.MachineLearning-2.5.96",
       "versionInfo": "2.5.96",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.ai.machinelearning/2.5.96/microsoft.windows.ai.machinelearning.2.5.96.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Microsoft Windows AI Machine Learning APIs. This package provides the Windows ML runtime, ONNX Runtime integration, and DirectML support for Windows desktop applications. Includes ONNX Runtime 1.28.3. Minimum OS: Windows 10 19H1 (Build 18362) or later. For support down to 17763, install Microsoft.WindowsAppSDK.ML. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Windows.AI.MachineLearning@2.5.96",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.Windows.AI.MachineLearning@2.5.96"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
+      "comment": "Official project URL: https://github.com/microsoft/windowsml. Package contains license file license.txt; verify obligations and retain exact text."
     },
     {
-      "SPDXID": "SPDXRef-Package-0066060349994491893a85875d305f55",
-      "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
-      "versionInfo": "1.7.251221100",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.buildtools.msix/1.7.251221100/microsoft.windows.sdk.buildtools.msix.1.7.251221100.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Windows.SDK.BuildTools.MSIX@1.7.251221100",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Build-time Windows SDK tooling; not included in the application payload by design.",
-      "licenseComments": "Package includes license file 'sdk_license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-505ea1f0483b4f78a17c5ce1ffc6b8af",
       "name": "Microsoft.Windows.SDK.BuildTools",
+      "SPDXID": "SPDXRef-Package-Microsoft.Windows.SDK.BuildTools-10.0.28000.3231",
       "versionInfo": "10.0.28000.3231",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.buildtools/10.0.28000.3231/microsoft.windows.sdk.buildtools.10.0.28000.3231.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Includes tools required for building projects targeting the Windows SDK. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Windows.SDK.BuildTools@10.0.28000.3231",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.Windows.SDK.BuildTools@10.0.28000.3231"
         }
       ],
-      "sourceInfo": "Build-time Windows SDK tooling; not included in the application payload by design.",
-      "licenseComments": "Package points to vendor terms at https://aka.ms/WinSDKLicenseURL; exact redistribution rights are not asserted."
+      "comment": "Official project URL: https://aka.ms/WinSDKProjectURL. License URL only; verify exact terms."
     },
     {
-      "SPDXID": "SPDXRef-Package-52fe7d1bb86b457fa94dfadf2d11bce4",
-      "name": "Microsoft.WindowsAppSDK.AI",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.ai/2.7.0/microsoft.windowsappsdk.ai.2.7.0.nupkg",
+      "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
+      "SPDXID": "SPDXRef-Package-Microsoft.Windows.SDK.BuildTools.MSIX-1.7.251221100",
+      "versionInfo": "1.7.251221100",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "This package generates an .msix from the output of your project. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.AI@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.Windows.SDK.BuildTools.MSIX@1.7.251221100"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
+      "comment": "Official project URL: https://aka.ms/WinSDKProjectURL. Package contains license file sdk_license.txt; verify obligations and retain exact text."
     },
     {
-      "SPDXID": "SPDXRef-Package-d0e11fb8d9624cbeb5cd283314ca1a97",
-      "name": "Microsoft.WindowsAppSDK.Base",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.base/2.7.0/microsoft.windowsappsdk.base.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Base@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-d26aa8064a2c4f9fa7bc828fe9b05c4f",
-      "name": "Microsoft.WindowsAppSDK.DWrite",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.dwrite/2.7.0/microsoft.windowsappsdk.dwrite.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.DWrite@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-9374c908098c40858663b56d0e570bb4",
-      "name": "Microsoft.WindowsAppSDK.Foundation",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.foundation/2.7.0/microsoft.windowsappsdk.foundation.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Foundation@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-8b0e7fedafef4c6494f904711f7fdb91",
-      "name": "Microsoft.WindowsAppSDK.InteractiveExperiences",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.interactiveexperiences/2.7.0/microsoft.windowsappsdk.interactiveexperiences.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.InteractiveExperiences@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-c77c3996d3e94dc3884bd2fe514bddf3",
-      "name": "Microsoft.WindowsAppSDK.ML",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.ml/2.7.0/microsoft.windowsappsdk.ml.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.ML@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-27b575f436fa4853b0492e191f803922",
-      "name": "Microsoft.WindowsAppSDK.Runtime",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.runtime/2.7.0/microsoft.windowsappsdk.runtime.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Runtime@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-a4f1fe9bed1447de957c7da2c09df8a4",
-      "name": "Microsoft.WindowsAppSDK.Search",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.search/2.7.0/microsoft.windowsappsdk.search.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Search@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-4283219e6b5e4877a389bc43f103214f",
-      "name": "Microsoft.WindowsAppSDK.Widgets",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.widgets/2.7.0/microsoft.windowsappsdk.widgets.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Widgets@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-6826372b479a4fd8bf3717432bb8c4f9",
-      "name": "Microsoft.WindowsAppSDK.WinUI",
-      "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.winui/2.7.0/microsoft.windowsappsdk.winui.2.7.0.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.WinUI@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
-    },
-    {
-      "SPDXID": "SPDXRef-Package-eccf9284b004497ebc97c4485416b1ef",
       "name": "Microsoft.WindowsAppSDK",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK-2.7.0",
       "versionInfo": "2.7.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk/2.7.0/microsoft.windowsappsdk.2.7.0.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK@2.7.0",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK@2.7.0"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "Package includes license file 'license.txt'; see licenses/ for Microsoft package terms where applicable."
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
     },
     {
-      "SPDXID": "SPDXRef-Package-0de28af51ab24a72af35f096a52ecd47",
+      "name": "Microsoft.WindowsAppSDK.AI",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.AI-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the Windows AI APIs. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.AI@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.Base",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.Base-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This is a package that is used as a dependency by other Windows App SDK component packages and not meant to be directly referenced. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Base@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.DWrite",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.DWrite-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "DWriteCore is an implementation of the Microsoft Windows DirectWrite API that has been decoupled from the Windows OS. DWriteCore provides services for applications to enumerate fonts and format and render text. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.DWrite@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://aka.ms/WindowsAppSDK. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.Foundation",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.Foundation-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Windows App SDK [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Foundation@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://aka.ms/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.InteractiveExperiences",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.InteractiveExperiences-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the Microsoft Interactive Experiences features. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.InteractiveExperiences@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://aka.ms/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.ML",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.ML-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the Windows Machine Learning APIs. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.ML@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.Runtime",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.Runtime-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This is a package that can be referenced to declare the WindowsAppSDK framework packages should be referenced by default. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Runtime@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.Search",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.Search-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the Windows Search APIs. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Search@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.Widgets",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.Widgets-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the Widgets APIs. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.Widgets@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Microsoft.WindowsAppSDK.WinUI",
+      "SPDXID": "SPDXRef-Package-Microsoft.WindowsAppSDK.WinUI-2.7.0",
+      "versionInfo": "2.7.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "The Windows App SDK empowers all Windows Desktop apps with modern Windows UI, APIs, and platform features, including back-compat support. This package contains the modern Windows UI features. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.WindowsAppSDK.WinUI@2.7.0"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/microsoft/windowsappsdk. Package contains license file license.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "Mono.Posix.NETStandard",
+      "SPDXID": "SPDXRef-Package-Mono.Posix.NETStandard-1.0.0",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides functionality to access Posix/Unix features [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Mono.Posix.NETStandard@1.0.0"
+        }
+      ],
+      "comment": "Official project URL: https://go.microsoft.com/fwlink/?linkid=869051. License URL only; verify exact terms."
+    },
+    {
       "name": "Newtonsoft.Json",
+      "SPDXID": "SPDXRef-Package-Newtonsoft.Json-13.0.3",
       "versionInfo": "13.0.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET [test-only dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Newtonsoft.Json@13.0.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/Newtonsoft.Json@13.0.3"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://www.newtonsoft.com/json. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-b945da46e0b0494fbed6e332ee8bb08a",
+      "name": "RAMSPDToolkit-NDD",
+      "SPDXID": "SPDXRef-Package-RAMSPDToolkit-NDD-1.4.2",
+      "versionInfo": "1.4.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "A toolkit for accessing RAMs SPD. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/RAMSPDToolkit-NDD@1.4.2"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/Blacktempel/RAMSPDToolkit. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.android-arm.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.android-arm.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.android-arm.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.android-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.android-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.android-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.android-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.android-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.android-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.android-x86.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.android-x86.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.android-x86.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-arm.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-arm.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-arm.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-bionic-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-bionic-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-bionic-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-bionic-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-bionic-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-bionic-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-musl-arm.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-musl-arm.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-musl-arm.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-musl-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-musl-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-musl-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-musl-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-musl-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-musl-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.linux-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.linux-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.linux-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.maccatalyst-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.maccatalyst-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.maccatalyst-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.maccatalyst-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.maccatalyst-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.maccatalyst-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.osx-arm64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.osx-arm64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.osx-arm64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "runtime.osx-x64.runtime.native.System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-runtime.osx-x64.runtime.native.System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Internal implementation package not meant for direct consumption. Please do not reference directly. [application/build dependency; runtime inclusion depends on publish output]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/runtime.osx-x64.runtime.native.System.IO.Ports@10.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
       "name": "SQLitePCLRaw.bundle_e_sqlite3",
+      "SPDXID": "SPDXRef-Package-SQLitePCLRaw.bundle-e-sqlite3-2.1.12",
       "versionInfo": "2.1.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_e_sqlite3/2.1.12/sqlitepclraw.bundle_e_sqlite3.2.1.12.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "Apache-2.0",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "This 'batteries-included' bundle brings in SQLitePCLRaw.core and the necessary stuff for certain common use cases. Call SQLitePCL.Batteries.Init(). Policy of this bundle: e_sqlite3 included [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-2af20d61231a49e99f396ba44c5a5f1d",
       "name": "SQLitePCLRaw.core",
+      "SPDXID": "SPDXRef-Package-SQLitePCLRaw.core-2.1.12",
       "versionInfo": "2.1.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.core/2.1.12/sqlitepclraw.core.2.1.12.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "Apache-2.0",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "SQLitePCL.raw is a Portable Class Library (PCL) for low-level (raw) access to SQLite. This package does not provide an API which is friendly to app developers. Rather, it provides an API which handles platform and configuration issues, upon which a friendlier API can be built. In order to use this package, you will need to also add one of the SQLitePCLRaw.provider.* packages and call raw.SetProvider(). Convenience packages are named SQLitePCLRaw.bundle_*. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/SQLitePCLRaw.core@2.1.12",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/SQLitePCLRaw.core@2.1.12"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-9c9744fa8d45487c91013617bbb78b9b",
       "name": "SQLitePCLRaw.lib.e_sqlite3",
+      "SPDXID": "SPDXRef-Package-SQLitePCLRaw.lib.e-sqlite3-2.1.12",
       "versionInfo": "2.1.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.lib.e_sqlite3/2.1.12/sqlitepclraw.lib.e_sqlite3.2.1.12.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "Apache-2.0",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "This package contains platform-specific native code builds of SQLite for use with SQLitePCLRaw. To use this, you need SQLitePCLRaw.core as well as one of the SQLitePCLRaw.provider.* packages. Convenience packages are named SQLitePCLRaw.bundle_*. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-e7922c3a5d394d91ae82388c8ed041b6",
       "name": "SQLitePCLRaw.provider.e_sqlite3",
+      "SPDXID": "SPDXRef-Package-SQLitePCLRaw.provider.e-sqlite3-2.1.12",
       "versionInfo": "2.1.12",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.provider.e_sqlite3/2.1.12/sqlitepclraw.provider.e_sqlite3.2.1.12.nupkg",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "Apache-2.0",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "SQLitePCLRaw is a Portable Class Library (PCL) for low-level (raw) access to SQLite. Packages named 'SQLitePCLRaw.provider.*' (like this one) are 'plugins' that allow SQLitePCLRaw.core to access the native SQLite library. This provider does DllImport of 'e_sqlite3', the SQLite builds provided with SQLitePCLRaw. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-2713a447868742b09521bcb7ebc1367d",
-      "name": "System.Numerics.Tensors",
-      "versionInfo": "9.0.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/system.numerics.tensors/9.0.0/system.numerics.tensors.9.0.0.nupkg",
+      "name": "System.CodeDom",
+      "SPDXID": "SPDXRef-Package-System.CodeDom-10.0.2",
+      "versionInfo": "10.0.2",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides types that can be used to model the structure of a source code document and to output source code for that model in C# or Visual Basic. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/System.Numerics.Tensors@9.0.0",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.CodeDom@10.0.2"
         }
       ],
-      "sourceInfo": "Application dependency; exact files included in release output will be determined by publish mode.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-84818d471f9a4b38a530c3f37e88f633",
-      "name": "xunit.abstractions",
-      "versionInfo": "2.0.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.abstractions/2.0.3/xunit.abstractions.2.0.3.nupkg",
+      "name": "System.Diagnostics.EventLog",
+      "SPDXID": "SPDXRef-Package-System.Diagnostics.EventLog-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides the System.Diagnostics.EventLog class, which allows the applications to use the Windows event log service. Commonly Used Types: System.Diagnostics.EventLog [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.abstractions@2.0.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.Diagnostics.EventLog@10.0.12"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "Verified against upstream xUnit license.txt copied into licenses/."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-7d55cd6246ce4602a108d7e8b766357b",
-      "name": "xunit.analyzers",
-      "versionInfo": "1.18.0",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.analyzers/1.18.0/xunit.analyzers.1.18.0.nupkg",
+      "name": "System.IO.FileSystem.AccessControl",
+      "SPDXID": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "versionInfo": "5.0.0",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides types for managing access and audit control lists for files and directories. Commonly Used Types: System.Security.AccessControl.DirectoryObjectSecurity System.Security.AccessControl.DirectorySecurity System.Security.AccessControl.FileSecurity System.Security.AccessControl.FileSystemAccessRule System.Security.AccessControl.FileSystemAuditRule System.Security.AccessControl.FileSystemRights System.Security.AccessControl.FileSystemSecurity When using NuGet 3.x this package requires at least version 3.4. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.analyzers@1.18.0",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.IO.FileSystem.AccessControl@5.0.0"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://github.com/dotnet/runtime. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-df0bfe29da934fb2bd84df3a964eb9e9",
-      "name": "xunit.assert",
-      "versionInfo": "2.9.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.assert/2.9.3/xunit.assert.2.9.3.nupkg",
+      "name": "System.IO.Ports",
+      "SPDXID": "SPDXRef-Package-System.IO.Ports-10.0.3",
+      "versionInfo": "10.0.3",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides classes for controlling serial ports. Commonly Used Types: System.IO.Ports.SerialPort [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.assert@2.9.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.IO.Ports@10.0.3"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-1c2f97c031a94ec2b01ce18933a65c26",
-      "name": "xunit.core",
-      "versionInfo": "2.9.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.core/2.9.3/xunit.core.2.9.3.nupkg",
+      "name": "System.Management",
+      "SPDXID": "SPDXRef-Package-System.Management-10.0.2",
+      "versionInfo": "10.0.2",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides access to a rich set of management information and management events about the system, devices, and applications instrumented to the Windows Management Instrumentation (WMI) infrastructure. Commonly Used Types: System.Management.ManagementClass System.Management.ManagementObject System.Management.SelectQuery [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.core@2.9.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.Management@10.0.2"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-0a8a962b8303418d949b8d5cba978d0c",
-      "name": "xunit.extensibility.core",
-      "versionInfo": "2.9.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.extensibility.core/2.9.3/xunit.extensibility.core.2.9.3.nupkg",
+      "name": "System.Numerics.Tensors",
+      "SPDXID": "SPDXRef-Package-System.Numerics.Tensors-9.0.0",
+      "versionInfo": "9.0.0",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides support for operating over tensors. [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.extensibility.core@2.9.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.Numerics.Tensors@9.0.0"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-1e7b7483ec8042feae6d34100c465a96",
-      "name": "xunit.extensibility.execution",
-      "versionInfo": "2.9.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.extensibility.execution/2.9.3/xunit.extensibility.execution.2.9.3.nupkg",
+      "name": "System.Security.Cryptography.ProtectedData",
+      "SPDXID": "SPDXRef-Package-System.Security.Cryptography.ProtectedData-10.0.0",
+      "versionInfo": "10.0.0",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides access to Windows Data Protection Api. Commonly Used Types: System.Security.Cryptography.DataProtectionScope System.Security.Cryptography.ProtectedData [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.extensibility.execution@2.9.3",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.Security.Cryptography.ProtectedData@10.0.0"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-51d8c006b301462288acb6d978fc2e83",
-      "name": "xunit.runner.visualstudio",
-      "versionInfo": "3.1.4",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit.runner.visualstudio/3.1.4/xunit.runner.visualstudio.3.1.4.nupkg",
+      "name": "System.ServiceProcess.ServiceController",
+      "SPDXID": "SPDXRef-Package-System.ServiceProcess.ServiceController-10.0.12",
+      "versionInfo": "10.0.12",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "MIT",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Provides the System.ServiceProcess.ServiceController class, which allows you to connect to a Windows service, manipulate it, or get information about it. Commonly Used Types: System.ServiceProcess.ServiceController System.ServiceProcess.ServiceControllerStatus System.ServiceProcess.ServiceType [application/build dependency; runtime inclusion depends on publish output]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit.runner.visualstudio@3.1.4",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/System.ServiceProcess.ServiceController@10.0.12"
         }
       ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
+      "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
     },
     {
-      "SPDXID": "SPDXRef-Package-fbfd27e9e2cf4de8a7d40a3379a3dfa4",
-      "name": "xunit",
-      "versionInfo": "2.9.3",
-      "downloadLocation": "https://api.nuget.org/v3-flatcontainer/xunit/2.9.3/xunit.2.9.3.nupkg",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/xunit@2.9.3",
-          "referenceCategory": "PACKAGE-MANAGER"
-        }
-      ],
-      "sourceInfo": "Development/test dependency; not included in the application output by design.",
-      "licenseComments": "License expression from the exact restored NuGet package nuspec."
-    },
-    {
-      "SPDXID": "SPDXRef-WindowsSDKRef-10_0_26100_87",
-      "name": "Microsoft.Windows.SDK.NET.Ref",
-      "versionInfo": "10.0.26100.87",
-      "downloadLocation": "https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.26100.87",
+      "name": "WixToolset.BootstrapperApplications.wixext",
+      "SPDXID": "SPDXRef-Package-WixToolset.BootstrapperApplications.wixext-6.0.2",
+      "versionInfo": "6.0.2",
+      "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "WiX Toolset BootstrapperApplications extension [installer build dependency]",
       "externalRefs": [
         {
+          "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.Windows.SDK.NET.Ref@10.0.26100.87",
-          "referenceCategory": "PACKAGE-MANAGER"
+          "referenceLocator": "pkg:nuget/WixToolset.BootstrapperApplications.wixext@6.0.2"
         }
       ],
-      "sourceInfo": "Compile-time Windows SDK reference pack; development dependency only.",
-      "licenseComments": "NuGet nuspec refers to Microsoft Windows SDK terms. Redistribution not applicable to application output; see https://aka.ms/WinSDKLicenseURL."
+      "comment": "Official project URL: VERIFY. Package contains license file OSMFEULA.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "WixToolset.Util.wixext",
+      "SPDXID": "SPDXRef-Package-WixToolset.Util.wixext-6.0.2",
+      "versionInfo": "6.0.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "WiX Toolset Utility extension [installer build dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/WixToolset.Util.wixext@6.0.2"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package contains license file OSMFEULA.txt; verify obligations and retain exact text."
+    },
+    {
+      "name": "xunit",
+      "SPDXID": "SPDXRef-Package-xunit-2.9.3",
+      "versionInfo": "2.9.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "xUnit.net is a developer testing framework, built to support Test Driven Development, with a design goal of extreme simplicity and alignment with framework features. Installing this package installs xunit.core, xunit.assert, and xunit.analyzers. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit@2.9.3"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.abstractions",
+      "SPDXID": "SPDXRef-Package-xunit.abstractions-2.0.3",
+      "versionInfo": "2.0.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Common abstractions used to exchange information between xUnit.net and version-independent runners (xunit.abstractions.dll). [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.abstractions@2.0.3"
+        }
+      ],
+      "comment": "Official project URL: https://github.com/xunit/xunit. License URL only; verify exact terms."
+    },
+    {
+      "name": "xunit.analyzers",
+      "SPDXID": "SPDXRef-Package-xunit.analyzers-1.18.0",
+      "versionInfo": "1.18.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "xUnit.net is a developer testing framework, built to support Test Driven Development, with a design goal of extreme simplicity and alignment with framework features. Installing this package provides code analyzers to help developers find and fix frequent issues when writing tests and xUnit.net extensibility code. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.analyzers@1.18.0"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.assert",
+      "SPDXID": "SPDXRef-Package-xunit.assert-2.9.3",
+      "versionInfo": "2.9.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Includes the assertion library from xUnit.net (xunit.assert.dll). Supports .NET Standard 1.1+ and .NET 6.0+. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.assert@2.9.3"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.core",
+      "SPDXID": "SPDXRef-Package-xunit.core-2.9.3",
+      "versionInfo": "2.9.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Includes the libraries for writing unit tests with xUnit.net. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.core@2.9.3"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.extensibility.core",
+      "SPDXID": "SPDXRef-Package-xunit.extensibility.core-2.9.3",
+      "versionInfo": "2.9.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Includes xunit.core.dll for extensibility purposes. Supports .NET 4.5.2 or later, and .NET Standard 1.1. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.extensibility.core@2.9.3"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.extensibility.execution",
+      "SPDXID": "SPDXRef-Package-xunit.extensibility.execution-2.9.3",
+      "versionInfo": "2.9.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Includes xunit.execution.*.dll for extensibility purposes. Supports .NET 4.5.2 or later, and .NET Standard 1.1. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.extensibility.execution@2.9.3"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    },
+    {
+      "name": "xunit.runner.visualstudio",
+      "SPDXID": "SPDXRef-Package-xunit.runner.visualstudio-3.1.4",
+      "versionInfo": "3.1.4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "description": "Visual Studio 2022+ Test Explorer runner for the xUnit.net framework. Capable of running xUnit.net v1, v2, and v3 tests. Supports .NET 4.7.2 or later, and .NET 8 or later. [test-only dependency]",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.runner.visualstudio@3.1.4"
+        }
+      ],
+      "comment": "Official project URL: VERIFY. Package declares this SPDX expression; verify shipped files/notices."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-BlackSharp.Core-1.0.7"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-CommunityToolkit.Mvvm-8.4.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-coverlet.collector-6.0.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-DiskInfoToolkit-1.1.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-HidSharp-2.6.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Lextm.SharpSnmpLib-12.5.8"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-LibreHardwareMonitorLib-0.9.6"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.CodeCoverage-17.14.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Data.Sqlite-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Data.Sqlite.Core-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.Binder-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.CommandLine-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.EnvironmentVariables-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.FileExtensions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.Json-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Configuration.UserSecrets-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Diagnostics-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Diagnostics.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.FileProviders.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.FileProviders.Physical-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.FileSystemGlobbing-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Hosting-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Hosting.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Hosting.WindowsServices-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.Abstractions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.Configuration-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.Console-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.Debug-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.EventLog-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Logging.EventSource-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options.ConfigurationExtensions-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.NET.Test.Sdk-17.14.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.TestPlatform.ObjectModel-17.14.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.TestPlatform.TestHost-17.14.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Web.WebView2-1.0.3719.77"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.AI.MachineLearning-2.5.96"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.SDK.BuildTools-10.0.28000.3231"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.SDK.BuildTools.MSIX-1.7.251221100"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.AI-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.Base-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.DWrite-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.Foundation-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.InteractiveExperiences-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.ML-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.Runtime-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.Search-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.Widgets-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.WindowsAppSDK.WinUI-2.7.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Mono.Posix.NETStandard-1.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Newtonsoft.Json-13.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-RAMSPDToolkit-NDD-1.4.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.android-arm.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.android-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.android-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.android-x86.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-arm.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-bionic-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-bionic-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-musl-arm.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-musl-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-musl-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.linux-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.maccatalyst-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.maccatalyst-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.osx-arm64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-runtime.osx-x64.runtime.native.System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-SQLitePCLRaw.bundle-e-sqlite3-2.1.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-SQLitePCLRaw.core-2.1.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-SQLitePCLRaw.lib.e-sqlite3-2.1.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-SQLitePCLRaw.provider.e-sqlite3-2.1.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-10.0.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.Diagnostics.EventLog-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.Ports-10.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.Management-10.0.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.Numerics.Tensors-9.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.Security.Cryptography.ProtectedData-10.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-System.ServiceProcess.ServiceController-10.0.12"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-WixToolset.BootstrapperApplications.wixext-6.0.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-WixToolset.Util.wixext-6.0.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit-2.9.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.abstractions-2.0.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.analyzers-1.18.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.assert-2.9.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.core-2.9.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.extensibility.core-2.9.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.extensibility.execution-2.9.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-xunit.runner.visualstudio-3.1.4"
     }
   ]
 }

@@ -41,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MonitorHub.Core\MonitorHub.Core.csproj" />
+    <ProjectReference Include="..\MonitorHub.WindowsProviders\MonitorHub.WindowsProviders.csproj" />
   </ItemGroup>
 
   <!--

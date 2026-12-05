@@ -1,118 +1,126 @@
 # MonitorHub
 
-MonitorHub is a native Windows desktop application for bringing computer, network, and smart-home monitoring into one calm, approachable workspace. It is being built incrementally with C#, .NET 10, WinUI 3, and SQLite.
+MonitorHub is a native Windows desktop application for bringing local computer, network, and (in later phases) smart-home monitoring into one approachable workspace. It uses C#, .NET 10, WinUI 3, SQLite, a replaceable provider architecture, and a separate Windows monitoring service.
 
-> **Current status: Phase 1 foundation.** The native shell, responsive overview, navigation, persistent light/dark theme preference, and SQLite preference store are implemented. Device collection, charts, integrations, alerts, history, background service, and installer are not implemented yet. The UI intentionally shows empty or unavailable states instead of invented sensor readings.
+> **Status:** Phase 1 foundation plus selected Phase 2, 3, 6 and 7 foundations are implemented. Builds and tests are verified on Windows x64. This is an early functional build, not a complete monitoring platform. The scope below says exactly what works and what remains.
 
 ## Screenshots and preview
 
-The concept image shows the approved Metro-influenced visual direction; its numbers are illustrative and are not real measurements. A running application screenshot will replace the placeholder after the dashboard is visually verified on a clean Windows install.
+The concept image illustrates the approved Metro-influenced visual direction; its numbers are illustrative. It is not a running-app screenshot. Capture and replace with a verified app screenshot before release.
 
 ![MonitorHub overview concept](docs/screenshots/monitorhub-overview-concept.png)
 
-## Features in Phase 1
+## Implemented features
 
-- Native WinUI 3 desktop application with Windows title bar and Mica backdrop.
-- Sidebar navigation for Overview, My Computer, Devices, Network, Smart Home, Dashboards, Alerts, History, Integrations, and Settings.
-- Metro-inspired status tiles within a restrained Fluent layout.
-- Adaptive overview grid that reflows between four, two, and one column; WinUI NavigationView can collapse to its compact pane.
-- Dark theme toggle in Settings. The choice is saved in the per-user SQLite database and applied immediately.
-- Explicit empty states. No hardware or connectivity value is presented until a real provider supplies it.
-- Small core library with a replaceable theme-preference store interface.
+- Native WinUI 3 shell with Mica, Fluent controls, adaptive navigation, light and dark theme.
+- Overview tiles, persisted dashboard widget visibility, empty/loading states, and local computer page.
+- Windows CPU utilization, RAM, fixed-drive capacity, and only hardware sensors returned by LibreHardwareMonitor. Missing/unsupported readings remain explicitly unavailable; no fake sensor values.
+- GPU/board sensor data when the hardware/provider exposes it. Coverage varies by model, driver, permissions, and provider support; AMD/NVIDIA coverage is not universal.
+- Manual SNMP target test for SNMPv2c and SNMPv3, encrypted per-user profile storage (DPAPI), and saved profiles.
+- Separate Windows service, local named-pipe UI communication, configurable history retention, SQLite metric history, basic metric alert rules, deduplication/cooldown/hysteresis, recovery and acknowledgement.
+- History, Alerts, and dashboard customization pages.
+- WiX-based x64 bootstrapper and MSI project; setup installs a self-contained app and LocalService monitoring engine, creates Start Menu shortcuts, and preserves user data on uninstall. Firewall rules are not created.
 
-## Planned capabilities
+## Scope and limitations
 
-Remote Windows/Linux/Raspberry Pi monitoring; local CPU/GPU/memory/storage sensors; SNMP v2c/v3; Home Assistant; MQTT; network and website checks; metric retention; alert rules; service/agent; installer and backup/restore are planned phases. They must not be treated as present in this build.
+This build does **not** yet implement SNMP interface polling/OID walks/device discovery, SNMP monitoring profiles, or network discovery. SNMP currently performs a system-object connectivity test and saves credentials securely. The alert UI supports its current rules store; rule coverage and notification channels are basic. Home Assistant, MQTT, internet checks, remote MonitorHub Agents, Linux/Raspberry Pi Node Exporter integration, full chart selection/widget arrangement, configuration export/restore, and CPU per-core/process/service/S.M.A.R.T. metrics are not implemented. Do not infer completion from navigation entries. No clean-machine installer execution, SmartScreen reputation, code signing, or hardware/SNMP interoperability test is claimed.
 
 ## Supported platforms
 
-- **Development:** Windows x64 with .NET SDK 10.0.404 or a later 10.0 patch, Windows SDK 10.0.26100, and the stable Windows App SDK 2.7.0 package.
-- **Application target:** Windows 10 build 17763 or later (Windows 11 recommended). The application currently builds for x64; ARM64 and x86 are declared in the project template but have not been validated.
-- No Linux/macOS desktop UI target. Linux and Raspberry Pi support will be through remote agents or Node Exporter integration in later phases.
+- Desktop and monitoring service: Windows x64, minimum target Windows 10 version 1809 (build 17763); Windows 11 recommended.
+- Build: Windows x64, .NET SDK 10.0.404 from `global.json`, Windows SDK reference packages, network access for restore.
+- Linux/Raspberry Pi are not yet monitored in this build.
 
 ## Requirements
 
-- Windows 10 1809 (build 17763) or later for the eventual application target.
-- .NET SDK 10.0.404 (pinned in `global.json`), NuGet access for restore, and Windows SDK reference packages.
-- Windows App SDK 2.7.0 NuGet dependency. The current development build is unpackaged and uses self-contained Windows App SDK deployment; a user-facing installer is not yet configured.
-- Visual Studio 2022/2026 with Windows App SDK tools is optional for editing; the command line build is documented below.
+- Development: Windows x64, .NET SDK 10.0.404, Windows SDK targeting pack 10.0.26100, and NuGet access.
+- Running the app directly: Windows x64. The app is self-contained for .NET and Windows App SDK when published by the installer.
+- Installing the service-based setup requires administrator approval for machine-wide service registration. Ordinary use of the UI/local metrics does not require admin elevation; some hardware sensors may be unavailable without elevated/provider-specific permissions.
 
-## Install / run
+## Installation
 
-There is no installer in Phase 1. From a Windows PowerShell terminal at the repository root:
+Build the setup bundle (Windows only):
+
+```powershell
+dotnet restore MonitorHub.sln --locked-mode
+dotnet build Installer/MonitorHub.Setup/MonitorHub.Setup.wixproj -c Release
+```
+
+The output is `Installer/MonitorHub.Setup/bin/Release/MonitorHub-Setup.exe`. Run it and accept the Windows Installer elevation prompt to register the automatic LocalService engine. The bundled MSI is under `Installer/MonitorHub.Installer/bin/Release/`. The setup is currently unsigned. Installer validation is suppressed for WiX ICE checks because current self-contained runtime satellite resources trigger ICE language-ID/length errors; validate on clean Windows before publishing.
+
+To remove the application, use Windows Settings > Apps > Installed apps. The installer does not remove MonitorHub databases and configuration under the user profile and ProgramData, so they are preserved.
+
+## Run from source
 
 ```powershell
 dotnet restore MonitorHub.sln --locked-mode
 dotnet run --project src/MonitorHub.App/MonitorHub.App.csproj -p:Platform=x64
 ```
 
-The Phase 1 development build is unpackaged and self-contained for the Windows App SDK. A user-facing setup executable, shortcuts, clean uninstall, and configuration backup are planned for the deployment phase.
+When running from source without the service installed, the app samples local metrics while it remains open. The separate engine runs continuously after installation.
 
-The application stores its local preferences under `%LOCALAPPDATA%\MonitorHub\monitorhub.db`. No credentials or network configuration are used in Phase 1.
-
-## Build and test
+## Build and tests
 
 ```powershell
-dotnet restore MonitorHub.sln
-dotnet build MonitorHub.sln -c Debug -p:Platform=x64
-dotnet test tests/MonitorHub.Core.Tests/MonitorHub.Core.Tests.csproj -c Debug
+dotnet restore MonitorHub.sln --locked-mode
+dotnet build MonitorHub.sln -c Release -p:Platform=x64 --no-restore
+dotnet test MonitorHub.sln -c Release -p:Platform=x64 --no-build --no-restore
+dotnet build Installer/MonitorHub.Setup/MonitorHub.Setup.wixproj -c Release
 ```
 
-The test suite uses temporary SQLite files and placeholder state; it requires no network equipment. UI automation and installer tests remain future work. Direct and transitive package versions are locked in each project's `packages.lock.json`.
+Tests use placeholder data and temporary SQLite databases; they do not require physical SNMP devices. WiX packaging is separate from the solution build to avoid nested publish races. CI builds the solution and tests; setup signing and clean-OS installer validation require release infrastructure.
 
 ## Configuration
 
-Phase 1 has no environment variables. `.env.example` records that explicitly. Theme preference is stored locally in SQLite; [`config/example-settings.json`](src/MonitorHub.App/config/example-settings.json) shows the non-secret schema shape only. Future integrations will put secrets in Windows Credential Manager or DPAPI-protected storage rather than plaintext settings files. Example integration configuration can be added as each provider is implemented.
+No environment variables are currently read; see [`.env.example`](.env.example). The application stores per-user settings, SNMP profiles and history in `%LOCALAPPDATA%\MonitorHub\monitorhub.db`. The service stores system metric history and alert state in `%ProgramData%\MonitorHub\monitoring.db`. Retention defaults to 30 days and is configurable in Settings (1–365 days). Secrets for saved SNMP targets are protected with DPAPI for the current Windows user; they are not included in logs or service IPC.
 
 ### Short usage example
 
-Run MonitorHub, open **Settings**, and switch **Dark theme** on or off. The selected appearance is applied immediately and retained the next time the application starts.
+Open **My Computer** to see collected CPU, memory, storage and available sensor data. Open **Devices > Add SNMP device**, enter a target and credentials, and select **Test and save**. SNMP test credentials are cleared from the form after the response. Change history retention or theme under **Settings**.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[WinUI 3 desktop shell / MVVM] --> Core[MonitorHub.Core interfaces]
-  Core --> DB[(SQLite per-user database)]
-  UI -. later phases .-> Engine[Separate monitoring engine]
-  Engine -. provider interfaces .-> Integrations[Hardware / SNMP / Agent / HA / MQTT]
+  UI[WinUI 3 desktop app] -->|ACL-protected local named pipe| Engine[Windows monitoring service]
+  UI --> UserDB[(Per-user SQLite: settings, SNMP profiles, UI history)]
+  Engine --> SystemDB[(ProgramData SQLite: metrics, rules, alert events)]
+  Engine --> Provider[Metric provider interfaces]
+  Provider --> Win[Windows APIs and LibreHardwareMonitor]
+  UI --> SNMP[SNMP v2c/v3 connectivity probe]
 ```
 
-The desktop UI is structured separately from the core preferences/persistence code. The eventual monitoring engine remains a separate process/service and will communicate with the desktop through protected local IPC. Providers will implement narrow interfaces so hardware and integration support can grow without coupling it to the UI. Phase 1 only establishes this boundary for preferences; it does not ship a monitoring engine or IPC endpoint.
+`MonitorHub.Core` holds metric, alert, and persistence contracts. `MonitorHub.WindowsProviders` implements local Windows collection and SNMP probe. `MonitorHub.Engine` owns long-running collection, retention, alert evaluation and protected local IPC. `MonitorHub.App` is the native UI. Integration providers are isolated so subsequent devices can be added without coupling to pages.
 
 ## Troubleshooting
 
-- **NuGet restore fails:** check NuGet network access, then run `dotnet restore MonitorHub.sln` again.
-- **WinUI XAML generated-code errors:** run `dotnet clean MonitorHub.sln -p:Platform=x64`, then restore and build. Do not commit `bin/` or `obj/` output.
-- **App cannot start:** confirm the Windows App SDK runtime is present, or launch using Visual Studio packaged-app debugging. Runtime provisioning is not yet part of an installer.
-- **Theme preference is reset:** close the app before deleting `%LOCALAPPDATA%\MonitorHub\monitorhub.db`; deleting it removes all saved local preferences.
-- **A metric reads “Not collected”:** this is expected in Phase 1. No sensor collector is connected yet.
+- **Restore fails:** check NuGet connectivity and rerun `dotnet restore MonitorHub.sln --locked-mode`.
+- **WinUI/XAML generated-code errors:** run `dotnet clean MonitorHub.sln -p:Platform=x64`, restore, and rebuild.
+- **Service is unavailable:** check Windows Services for MonitorHub Engine and review Windows Application logs. The UI falls back to local collection where possible.
+- **SNMP test fails:** confirm target address, port, version/security mode, firewall, and read access. The current probe only reads the standard system object identifier; it does not walk interfaces/OIDs.
+- **Sensor shows unavailable:** the provider or hardware did not report a valid sensor. Availability varies; a zero is shown only when the collector reports a real zero.
+- **Installer does not start:** verify Windows x64 / build 17763+, and use the unsigned build only for local evaluation. SmartScreen may warn.
+- **Settings/history reset:** deleting `%LOCALAPPDATA%\MonitorHub\monitorhub.db` deletes saved UI data and protected SNMP profiles. The engine database lives under ProgramData and is separate.
 
 ## Contributing
 
-Contributions are welcome. Keep provider integrations behind interfaces, avoid collecting data without user consent, do not commit credentials or personal paths, pin NuGet dependencies, include license/notice updates for new dependencies, and add tests with placeholder data. Build and test with the commands above before opening a pull request.
+Keep monitoring sources behind provider interfaces, collect integrations only after user selection/consent, never log secrets, pin dependency versions, and update `THIRD-PARTY-NOTICES.md`, `licenses/` and the SBOM when adding dependencies. Use mock devices and placeholder credentials in tests. Build and run tests using the commands above. See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) if present; otherwise open a focused pull request with reproduction steps.
 
 ## License
 
-Original MonitorHub code is provided under the MIT License. Third-party components retain their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/).
+Original MonitorHub code is MIT-licensed; see [`LICENSE`](LICENSE). Third-party components retain their own terms in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/).
 
 ## Acknowledgements
 
-- [Windows App SDK / WinUI 3](https://github.com/microsoft/WindowsAppSDK) — native UI framework.
-- [Microsoft.Data.Sqlite](https://github.com/dotnet/efcore) — SQLite data access.
-- [SQLitePCL.raw](https://github.com/ericsink/SQLitePCL.raw) — SQLite provider/native engine package.
-- [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) — MVVM observable base for Settings.
-- [xUnit](https://github.com/xunit/xunit) — automated tests.
-- [Microsoft WinApp CLI templates](https://github.com/microsoft/WindowsAppSDK/tree/main/dev/Templates/Dotnet) — initial project scaffolding.
+See the full dependency inventory and project links in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Major projects: [Windows App SDK / WinUI 3](https://github.com/microsoft/WindowsAppSDK), [.NET](https://github.com/dotnet), [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [SharpSnmpLib](https://github.com/lextudio/sharpsnmplib), [SQLitePCL.raw](https://github.com/ericsink/SQLitePCL.raw), [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet), [WiX Toolset](https://github.com/wixtoolset/wix), and [xUnit](https://github.com/xunit/xunit).
 
 ## Manual publishing checklist
 
-- Verify every third-party license and notice against the exact shipped package versions, especially the Windows App SDK and its bundled notices.
-- Confirm redistribution rights for the Windows App SDK runtime, .NET runtime, SQLite native binary, and all installer payloads.
-- Test Windows Defender and SmartScreen behavior on clean Windows installations.
-- Sign the installer and application binaries with a production certificate.
-- Test SNMPv3 interoperability and secure credential handling when those phases are implemented.
-- Test AMD/NVIDIA sensor compatibility across supported hardware; report missing sensors as unsupported/unavailable.
-- Review Windows service permissions, IPC security, and any firewall configuration before enabling a service.
-- Review Smart Home credential handling and consent flows before shipping those connectors.
-- Complete an independent security review and test a release build and installer/uninstaller on clean Windows systems.
+- Verify exact package notices and redistribution rights against the final installer payload; resolve every **VERIFY** entry in THIRD-PARTY-NOTICES.
+- Review WiX Toolset OSMF terms for the project’s build and distribution circumstances.
+- Test Windows Defender and SmartScreen on clean Windows systems; sign the installer and binaries.
+- Validate MSI/EXE installation, service permissions/recovery, upgrade, uninstall and data preservation on clean OS images. WiX ICE validation is currently suppressed.
+- Test SNMPv3 interoperability with supported equipment and verify credential handling end to end.
+- Test AMD/NVIDIA sensors across representative hardware and drivers; document unsupported values.
+- Review IPC ACLs, service security, filesystem ACLs, and firewall behavior (no firewall rule is currently added).
+- Perform independent security and licensing reviews; test release build and installer.

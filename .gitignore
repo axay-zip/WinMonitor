@@ -34,3 +34,6 @@ PublishOutput/
 .idea/
 Thumbs.db
 Desktop.ini
+
+# WiX generated publish payloads
+Installer/**/payload/

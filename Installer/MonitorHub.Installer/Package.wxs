@@ -1,0 +1,50 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="MonitorHub" Manufacturer="MonitorHub contributors" Version="0.2.0" UpgradeCode="219B657A-BE53-4D85-9EE3-6A48B95912DB" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="MonitorHub native Windows monitoring application" Manufacturer="MonitorHub contributors" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of MonitorHub is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Launch Condition="VersionNT64 &gt;= 17763" Message="MonitorHub requires 64-bit Windows 10 version 1809 or later." />
+    <Feature Id="MainFeature" Title="MonitorHub" Level="1">
+      <Files Include="$(var.AppPublishDir)\**" Directory="INSTALLFOLDER" />
+      <Files Include="$(var.EnginePublishDir)\**" Directory="ENGINEFOLDER"><Exclude Files="$(var.EnginePublishDir)\MonitorHub.Engine.exe" /></Files>
+      <ComponentRef Id="EngineServiceComponent" />
+      <ComponentRef Id="StartMenuComponent" />
+      <ComponentRef Id="EngineDataDirectoryComponent" />
+    </Feature>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MonitorHub">
+        <Directory Id="ENGINEFOLDER" Name="Engine" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ProgramMenuDir" Name="MonitorHub">
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="MONITORHUBDATA" Name="MonitorHub" />
+    </StandardDirectory>
+  </Package>
+  <Fragment>
+    <DirectoryRef Id="ENGINEFOLDER">
+      <Component Id="EngineServiceComponent" Guid="*">
+        <File Id="EngineServiceExe" Source="$(var.EnginePublishDir)\MonitorHub.Engine.exe" KeyPath="yes" />
+        <ServiceInstall Id="EngineServiceInstall" Name="MonitorHub.Engine" DisplayName="MonitorHub Monitoring Engine" Description="Collects local monitoring metrics in the background." Type="ownProcess" Start="auto" Account="NT AUTHORITY\LocalService" ErrorControl="normal"><util:ServiceConfig FirstFailureActionType="restart" SecondFailureActionType="restart" ThirdFailureActionType="restart" RestartServiceDelayInSeconds="60" ResetPeriodInDays="1" /></ServiceInstall>
+        <ServiceControl Id="EngineServiceControl" Name="MonitorHub.Engine" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+      </Component>
+    </DirectoryRef>
+    <DirectoryRef Id="ProgramMenuDir">
+      <Component Id="StartMenuComponent" Guid="*">
+        <Shortcut Id="AppShortcut" Name="MonitorHub" Target="[INSTALLFOLDER]MonitorHub.App.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveProgramMenuDir" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="Software\MonitorHub" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <DirectoryRef Id="MONITORHUBDATA">
+      <Component Id="EngineDataDirectoryComponent" Guid="*">
+        <CreateFolder><util:PermissionEx User="NT AUTHORITY\LOCAL SERVICE" GenericAll="yes"/><util:PermissionEx User="BUILTIN\Users" GenericRead="yes" ReadPermission="yes"/></CreateFolder>
+        <RemoveFolder Id="RemoveEmptyEngineDataFolder" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="Software\MonitorHub" Name="DataDirectory" Type="string" Value="[MONITORHUBDATA]" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

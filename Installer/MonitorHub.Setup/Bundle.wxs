@@ -1,0 +1,10 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="MonitorHub Setup" Manufacturer="MonitorHub contributors" Version="0.2.0" UpgradeCode="F0CF76EF-8665-4A11-83D4-1238D464E71D" Condition="VersionNT64 &gt;= 17763">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="https://opensource.org/license/mit/" />
+    </BootstrapperApplication>
+    <Chain>
+      <MsiPackage SourceFile="$(var.ProductMsi)" />
+    </Chain>
+  </Bundle>
+</Wix>

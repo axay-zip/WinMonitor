@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Navigation;
 
 using MonitorHub.Core.Persistence;
 using MonitorHub.Core.Preferences;
+using MonitorHub.Core.Monitoring;
 
 namespace MonitorHub_App;
 
@@ -19,6 +20,13 @@ namespace MonitorHub_App;
 public partial class App : Application
 {
     public static IThemePreferencesStore ThemePreferencesStore { get; private set; } = null!;
+    public static MetricHistoryStore MetricHistoryStore { get; private set; } = null!;
+    public static SnmpProfileStore SnmpProfileStore { get; private set; } = null!;
+    public static AlertRuleStore AlertRuleStore { get; private set; } = null!;
+    public static DashboardLayoutStore DashboardLayoutStore { get; private set; } = null!;
+    public static AlertEvaluator AlertEvaluator { get; } = new();
+    public static DateTimeOffset LastLocalHistoryCleanupUtc { get; set; } = DateTimeOffset.MinValue;
+    public static bool ServiceRetentionSynchronized { get; set; }
     public static ThemePreferences ThemePreferences { get; private set; } = new();
     /// <summary>
     /// The main application window. Use <c>App.Window</c> from any class that needs
@@ -59,6 +67,12 @@ public partial class App : Application
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "MonitorHub");
         ThemePreferencesStore = new SqliteThemePreferencesStore(Path.Combine(appDataPath, "monitorhub.db"));
+        Directory.CreateDirectory(appDataPath);
+        MetricHistoryStore = new MetricHistoryStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
+        MetricHistoryStore.InitializeAsync().GetAwaiter().GetResult();
+        SnmpProfileStore = new SnmpProfileStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
+        AlertRuleStore = new AlertRuleStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
+        DashboardLayoutStore = new DashboardLayoutStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
         ThemePreferences = ThemePreferencesStore.Load();
         Window = new MainWindow();
         DispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
