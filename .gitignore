@@ -1,0 +1,36 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.coverage
+*.coveragexml
+
+# Local secrets and runtime data
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+logs/
+
+# Generated package output
+AppPackages/
+PublishOutput/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.cer
+*.pfx
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
