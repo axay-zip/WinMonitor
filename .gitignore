@@ -35,5 +35,7 @@ PublishOutput/
 Thumbs.db
 Desktop.ini
 
-# WiX generated publish payloads
-Installer/**/payload/
+# Generated setup artifact
+artifacts/setup/
+# Leftover local output from the removed WiX installer. Safe to delete; never re-add WiX/MSI.
+Installer/

@@ -36,6 +36,7 @@ public sealed class SqliteThemePreferencesStore(string databasePath) : IThemePre
         connection.Open();
         using var command = connection.CreateCommand();
         command.CommandText = """
+            PRAGMA busy_timeout=5000;
             CREATE TABLE IF NOT EXISTS preferences (
                 key TEXT NOT NULL PRIMARY KEY,
                 value TEXT NOT NULL
@@ -55,7 +56,8 @@ public sealed class SqliteThemePreferencesStore(string databasePath) : IThemePre
             DataSource = fullPath,
             Mode = SqliteOpenMode.ReadWriteCreate,
             Cache = SqliteCacheMode.Shared,
-            Pooling = true
+            Pooling = true,
+            DefaultTimeout = 5
         }.ToString();
     }
 }

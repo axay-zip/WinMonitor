@@ -22,7 +22,7 @@ public sealed class IpcServer(ILogger<IpcServer> logger, MetricHistoryStore hist
                 acl.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.InteractiveSid, null), PipeAccessRights.ReadWrite, AccessControlType.Allow));
                 acl.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
                 await using var pipe = NamedPipeServerStreamAcl.Create(PipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-                    PipeOptions.Asynchronous, 512, 512, acl, HandleInheritability.None, PipeAccessRights.ReadWrite);
+                    PipeOptions.Asynchronous, 512, 512, acl, HandleInheritability.None, additionalAccessRights: 0);
                 await pipe.WaitForConnectionAsync(stoppingToken);
                 using var writer = new StreamWriter(pipe, leaveOpen: true) { AutoFlush = true };
                 var line = await ReadBoundedLineAsync(pipe, 2048, stoppingToken);

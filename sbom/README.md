@@ -1,6 +1,6 @@
 # Software bill of materials
 
-`NuGet.spdx.json` records the exact direct and transitive NuGet package versions found in every checked-in `packages.lock.json` for the app, provider, service, tests, and WiX projects. `NOASSERTION` and **VERIFY** entries are intentionally unresolved from package metadata; see [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) and `../licenses/` before redistribution.
+`NuGet.spdx.json` records the exact direct and transitive NuGet package versions found in every checked-in `packages.lock.json` for the app, provider, service, tests, and setup projects. `NOASSERTION` and **VERIFY** entries are intentionally unresolved from package metadata; see [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) and `../licenses/` before redistribution.
 
 Regenerate on Windows after restore with:
 

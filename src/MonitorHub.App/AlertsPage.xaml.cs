@@ -28,8 +28,12 @@ public sealed partial class AlertsPage : Page
     {
         if ((sender as Button)?.Tag is string id)
         {
-            if (!await EngineIpcClient.AcknowledgeAlertAsync(id)) await App.AlertRuleStore.AcknowledgeAsync(id, DateTimeOffset.UtcNow);
-            await LoadEventsAsync();
+            try
+            {
+                if (!await EngineIpcClient.AcknowledgeAlertAsync(id)) await App.AlertRuleStore.AcknowledgeAsync(id, DateTimeOffset.UtcNow);
+                await LoadEventsAsync();
+            }
+            catch (Exception ex) { RuleStatus.Text = $"Could not acknowledge alert ({ex.GetType().Name})."; }
         }
     }
 

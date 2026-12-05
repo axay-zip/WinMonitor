@@ -1,0 +1,33 @@
+name: Windows setup
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+          global-json-file: global.json
+      - name: Publish self-contained setup
+        run: dotnet publish src/MonitorHub.Setup/MonitorHub.Setup.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/setup
+      - name: Verify the app payload is embedded
+        shell: pwsh
+        run: |
+          $setup = (Get-Item artifacts/setup/MonitorHub-Setup.exe).Length
+          $payload = (Get-Item src/MonitorHub.Setup/obj/Release/MonitorHub.Payload.zip).Length
+          if ($setup -le $payload) { throw "MonitorHub-Setup.exe ($setup bytes) is smaller than its payload ($payload bytes); the payload was not embedded." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MonitorHub-Setup-unsigned
+          path: artifacts/setup/MonitorHub-Setup.exe
+          if-no-files-found: error
+

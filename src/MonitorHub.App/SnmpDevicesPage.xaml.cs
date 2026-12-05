@@ -55,7 +55,11 @@ public sealed partial class SnmpDevicesPage : Page
 
     private async void OnRemoveProfile(object sender, RoutedEventArgs e)
     {
-        if ((sender as Button)?.Tag is string id) { await App.SnmpProfileStore.DeleteAsync(id); await LoadProfilesAsync(); }
+        if ((sender as Button)?.Tag is string id)
+        {
+            try { await App.SnmpProfileStore.DeleteAsync(id); await LoadProfilesAsync(); }
+            catch (Exception ex) { ResultText.Text = $"Could not remove profile ({ex.GetType().Name})."; }
+        }
     }
 
     private async Task LoadProfilesAsync()

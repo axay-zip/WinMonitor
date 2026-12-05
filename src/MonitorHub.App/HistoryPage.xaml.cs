@@ -14,10 +14,27 @@ public sealed partial class HistoryPage : Page
     {
         try
         {
-            var names = await EngineIpcClient.GetMetricNamesAsync() ?? await App.MetricHistoryStore.ListMetricsAsync(Environment.MachineName);
+            var devices = await App.MetricHistoryStore.ListDevicesAsync();
+            if (!devices.Contains(Environment.MachineName)) devices = devices.Prepend(Environment.MachineName).ToArray();
+            DeviceBox.ItemsSource = devices;
+            DeviceBox.SelectedItem = Environment.MachineName;
+            if (DeviceBox.SelectedItem is null && devices.Count > 0) DeviceBox.SelectedIndex = 0;
+            if (devices.Count == 0) HistoryStatus.Text = "No samples have been collected yet.";
+        }
+        catch (Exception ex) { HistoryStatus.Text = $"Could not load metric list ({ex.GetType().Name})."; }
+    }
+
+    private async void OnDeviceChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (DeviceBox.SelectedItem is not string device) return;
+        try
+        {
+            var names = await App.MetricHistoryStore.ListMetricsAsync(device);
+            if (device == Environment.MachineName)
+                names = (await EngineIpcClient.GetMetricNamesAsync() ?? Array.Empty<string>()).Union(names).Order().ToArray();
             MetricBox.ItemsSource = names;
             if (names.Count > 0) MetricBox.SelectedIndex = 0;
-            else HistoryStatus.Text = "No samples yet. Open My Computer to begin collecting local metrics.";
+            else HistoryStatus.Text = "No samples are available for this device yet.";
         }
         catch (Exception ex) { HistoryStatus.Text = $"Could not load metric list ({ex.GetType().Name})."; }
     }
@@ -26,7 +43,10 @@ public sealed partial class HistoryPage : Page
         if (MetricBox.SelectedItem is not string name) return;
         try
         {
-            var samples = await EngineIpcClient.GetHistoryAsync(name, DateTimeOffset.UtcNow.AddHours(-24)) ?? await App.MetricHistoryStore.ReadAsync(Environment.MachineName, name, DateTimeOffset.UtcNow.AddHours(-24));
+            var device = DeviceBox.SelectedItem as string ?? Environment.MachineName;
+            var samples = device == Environment.MachineName
+                ? await EngineIpcClient.GetHistoryAsync(name, DateTimeOffset.UtcNow.AddHours(-24)) ?? await App.MetricHistoryStore.ReadAsync(device, name, DateTimeOffset.UtcNow.AddHours(-24))
+                : await App.MetricHistoryStore.ReadAsync(device, name, DateTimeOffset.UtcNow.AddHours(-24));
             var available = samples.Where(m => m.Status == MetricStatus.Available && m.Value.HasValue).TakeLast(300).ToArray();
             MetricTitle.Text = name;
             HistoryStatus.Text = $"{available.Length} available samples · last 24 hours";

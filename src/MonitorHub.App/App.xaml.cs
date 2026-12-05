@@ -24,6 +24,8 @@ public partial class App : Application
     public static SnmpProfileStore SnmpProfileStore { get; private set; } = null!;
     public static AlertRuleStore AlertRuleStore { get; private set; } = null!;
     public static DashboardLayoutStore DashboardLayoutStore { get; private set; } = null!;
+    private static LocalMonitoringSession? localMonitoringSession;
+    private static readonly string diagnosticPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MonitorHub", "logs", "monitorhub.log");
     public static AlertEvaluator AlertEvaluator { get; } = new();
     public static DateTimeOffset LastLocalHistoryCleanupUtc { get; set; } = DateTimeOffset.MinValue;
     public static bool ServiceRetentionSynchronized { get; set; }
@@ -55,6 +57,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UnhandledException += (_, e) => WriteDiagnostic($"Unhandled UI exception: {e.Exception.GetType().Name}");
     }
 
     /// <summary>
@@ -68,23 +71,43 @@ public partial class App : Application
             "MonitorHub");
         ThemePreferencesStore = new SqliteThemePreferencesStore(Path.Combine(appDataPath, "monitorhub.db"));
         Directory.CreateDirectory(appDataPath);
-        MetricHistoryStore = new MetricHistoryStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
+        var appDatabase = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(appDataPath, "monitorhub.db"),
+            Cache = Microsoft.Data.Sqlite.SqliteCacheMode.Shared,
+            Pooling = true,
+            DefaultTimeout = 5
+        }.ToString();
+        MetricHistoryStore = new MetricHistoryStore(appDatabase);
         MetricHistoryStore.InitializeAsync().GetAwaiter().GetResult();
-        SnmpProfileStore = new SnmpProfileStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
-        AlertRuleStore = new AlertRuleStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
-        DashboardLayoutStore = new DashboardLayoutStore($"Data Source={Path.Combine(appDataPath, "monitorhub.db")}");
+        SnmpProfileStore = new SnmpProfileStore(appDatabase);
+        AlertRuleStore = new AlertRuleStore(appDatabase);
+        DashboardLayoutStore = new DashboardLayoutStore(appDatabase);
         ThemePreferences = ThemePreferencesStore.Load();
         Window = new MainWindow();
         DispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
         Window.Activate();
+        localMonitoringSession = new LocalMonitoringSession(MetricHistoryStore, AlertRuleStore);
+        Window.Closed += (_, _) => _ = localMonitoringSession.DisposeAsync();
     }
 
     public static void ApplyTheme(bool enabled)
     {
-        ThemePreferences = new ThemePreferences(enabled);
         if (Window.Content is FrameworkElement root)
         {
             root.RequestedTheme = enabled ? ElementTheme.Dark : ElementTheme.Light;
         }
+        ThemePreferences = new ThemePreferences(enabled);
+    }
+
+    internal static void WriteDiagnostic(string message)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(diagnosticPath)!);
+            if (File.Exists(diagnosticPath) && new FileInfo(diagnosticPath).Length > 1_048_576) File.Delete(diagnosticPath);
+            File.AppendAllText(diagnosticPath, $"{DateTimeOffset.UtcNow:O} {message}{Environment.NewLine}");
+        }
+        catch { /* Diagnostics must not interrupt monitoring or close the UI. */ }
     }
 }

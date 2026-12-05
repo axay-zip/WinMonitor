@@ -17,10 +17,18 @@ public sealed partial class SettingsPage : Page
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
-        var days = await App.MetricHistoryStore.GetRetentionDaysAsync();
-        RetentionDaysBox.Value = days;
-        var synchronized = await EngineIpcClient.SetRetentionDaysAsync(days);
-        RetentionStatus.Text = synchronized ? "Saved for local history and background engine." : "Saved for local history. Background engine will receive this setting when available.";
+        try
+        {
+            var days = await App.MetricHistoryStore.GetRetentionDaysAsync();
+            RetentionDaysBox.Value = days;
+            var synchronized = await EngineIpcClient.SetRetentionDaysAsync(days);
+            RetentionStatus.Text = synchronized ? "Saved for local history and background engine." : "Saved for local history. Background engine will receive this setting when available.";
+        }
+        catch (Exception ex)
+        {
+            App.WriteDiagnostic($"Settings load failed: {ex.GetType().Name}");
+            RetentionStatus.Text = "Settings could not be loaded. Existing theme preference remains available.";
+        }
     }
 
     private async void OnSaveRetention(object sender, RoutedEventArgs e)

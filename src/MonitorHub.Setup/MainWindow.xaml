@@ -1,0 +1,35 @@
+<Window x:Class="MonitorHub.Setup.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MonitorHub Setup" Height="610" Width="760" MinHeight="570" MinWidth="700" WindowStartupLocation="CenterScreen" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" ResizeMode="CanResize" Loaded="Window_Loaded">
+  <Grid Margin="30">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0" Margin="0,0,0,22">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Width="44" Height="44" CornerRadius="13" Background="{StaticResource AccentBrush}" VerticalAlignment="Center"><TextBlock Text="M" FontSize="25" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,0,0"><TextBlock Text="MonitorHub Setup" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="A clear view of your devices" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/></StackPanel>
+    </Grid>
+    <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="#FFE3E8EE" BorderThickness="1" CornerRadius="16" Padding="26">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Text="Install MonitorHub" FontSize="21" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Text="MonitorHub will install its desktop app and background monitoring service on this PC." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,22"/>
+        <StackPanel Grid.Row="2">
+          <Border Background="#FFF2F7F8" CornerRadius="11" Padding="16">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center"><TextBlock Text="Installation location" FontWeight="SemiBold"/><TextBlock x:Name="InstallPathText" Text="C:\Program Files\MonitorHub" Margin="0,5,0,0" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/></StackPanel>
+              <Button x:Name="BrowseButton" Grid.Column="1" Content="Change…" Click="Browse_Click" Padding="14,7" FontSize="13" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <CheckBox x:Name="RestorePointCheck" Content="Create a Windows system restore point before installing (optional)" IsChecked="False" Margin="0,22,0,0"/>
+          <TextBlock Text="Windows System Protection must be enabled. If Windows cannot create the restore point, setup continues." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="25,5,0,0"/>
+          <TextBlock x:Name="StatusText" Text="Ready to install" Foreground="{StaticResource MutedBrush}" Margin="0,24,0,0" TextWrapping="Wrap"/>
+          <ProgressBar x:Name="InstallProgress" Height="5" Margin="0,12,0,0" IsIndeterminate="False" Visibility="Collapsed"/>
+        </StackPanel>
+        <TextBlock Grid.Row="3" Text="Windows 10 build 17763 or newer · 64-bit" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,20,0,0"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="2" Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock Text="MonitorHub contributors · Open source" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" FontSize="12"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal"><Button x:Name="InstallButton" Content="Install" Click="Install_Click" MinWidth="130"/><Button Content="Cancel" Click="Cancel_Click" Background="Transparent" Foreground="{StaticResource TextBrush}" Margin="10,0,0,0"/></StackPanel>
+    </Grid>
+  </Grid>
+</Window>

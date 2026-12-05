@@ -54,6 +54,8 @@ internal static class EngineIpcClient
             return JsonSerializer.Deserialize<T>(response, JsonOptions);
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested) { return default; }
+        // ConnectAsync throws TimeoutException when the engine service is not installed or not running.
+        catch (TimeoutException) { return default; }
         catch (IOException) { return default; }
         catch (UnauthorizedAccessException) { return default; }
     }

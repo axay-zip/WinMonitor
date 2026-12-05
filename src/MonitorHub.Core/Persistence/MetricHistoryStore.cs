@@ -25,6 +25,8 @@ public sealed class MetricHistoryStore(string connectionString)
             );
             CREATE INDEX IF NOT EXISTS IX_MetricHistory_DeviceMetricTime
               ON MetricHistory(DeviceId, Name, TimestampUtc);
+            PRAGMA journal_mode=WAL;
+            PRAGMA busy_timeout=5000;
             CREATE TABLE IF NOT EXISTS AlertRules (
                 Id TEXT PRIMARY KEY,
                 Name TEXT NOT NULL,
@@ -152,6 +154,15 @@ public sealed class MetricHistoryStore(string connectionString)
         var names = new List<string>(); await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken)) names.Add(reader.GetString(0));
         return names;
+    }
+
+    public async Task<IReadOnlyList<string>> ListDevicesAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = new SqliteConnection(connectionString); await connection.OpenAsync(cancellationToken);
+        var command = connection.CreateCommand(); command.CommandText = "SELECT DISTINCT DeviceId FROM MetricHistory ORDER BY DeviceId";
+        var devices = new List<string>(); await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken)) devices.Add(reader.GetString(0));
+        return devices;
     }
 
     public async Task<IReadOnlyList<Metric>> ReadRecentAsync(string deviceId, int limit = 200, CancellationToken cancellationToken = default)

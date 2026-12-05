@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.Data.Sqlite;
 using MonitorHub.Core.Preferences;
 
 namespace MonitorHub_App.ViewModels;
@@ -25,15 +24,26 @@ public sealed class SettingsViewModel : ObservableObject
             if (!SetProperty(ref _isDarkThemeEnabled, value)) return;
             try
             {
-                _store.Save(new ThemePreferences(value));
                 _applyTheme(value);
-                ErrorMessage = string.Empty;
             }
-            catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
+            catch (Exception)
             {
+                App.WriteDiagnostic("Dark theme preference could not be saved/applied.");
                 _isDarkThemeEnabled = !value;
                 OnPropertyChanged(nameof(IsDarkThemeEnabled));
-                ErrorMessage = "MonitorHub could not save this preference. Check access to your local app data folder and try again.";
+                ErrorMessage = "MonitorHub could not apply this appearance. The previous theme remains active.";
+                return;
+            }
+
+            try
+            {
+                _store.Save(new ThemePreferences(value));
+                ErrorMessage = string.Empty;
+            }
+            catch (Exception)
+            {
+                App.WriteDiagnostic("Dark theme was applied but could not be persisted.");
+                ErrorMessage = "Theme changed for this session, but MonitorHub could not save the preference.";
             }
         }
     }
