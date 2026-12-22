@@ -300,7 +300,9 @@ public partial class MainWindow : Window
 
     private static (int ExitCode, string Output) RunTool(string file, IEnumerable<string> arguments, bool allowFailure)
     {
-        var start = new ProcessStartInfo(file) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+        // Setup runs as administrator, often from Downloads. A bare name would let Windows start a planted
+        // sc.exe or icacls.exe from the setup's own folder, so always use the copy in System32.
+        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, file)) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
         foreach (var argument in arguments) start.ArgumentList.Add(argument);
         using var process = Process.Start(start) ?? throw new InvalidOperationException($"Could not start {file}.");
         var stdout = process.StandardOutput.ReadToEndAsync();

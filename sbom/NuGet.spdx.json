@@ -773,8 +773,8 @@
     },
     {
       "name": "Microsoft.NET.ILLink.Tasks",
-      "SPDXID": "SPDXRef-Package-Microsoft.NET.ILLink.Tasks-10.0.15",
-      "versionInfo": "10.0.15",
+      "SPDXID": "SPDXRef-Package-Microsoft.NET.ILLink.Tasks-10.0.16",
+      "versionInfo": "10.0.16",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -786,7 +786,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:nuget/Microsoft.NET.ILLink.Tasks@10.0.15"
+          "referenceLocator": "pkg:nuget/Microsoft.NET.ILLink.Tasks@10.0.16"
         }
       ],
       "comment": "Official project URL: https://dot.net/. Package declares this SPDX expression; verify shipped files/notices."
@@ -2146,7 +2146,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.NET.ILLink.Tasks-10.0.15"
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.NET.ILLink.Tasks-10.0.16"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",

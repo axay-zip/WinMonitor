@@ -2,7 +2,7 @@
 
 Guidance for coding agents (Codex, Claude Code and others) working in this repository. `CLAUDE.md` imports this file, so keep this file as the single source of truth.
 
-MonitorHub is a native Windows (x64 only) monitoring app: a WinUI 3 desktop UI, a separate Windows service engine, and a WPF installer. C# / .NET 10 (SDK pinned to 10.0.404 in `global.json`). README.md states precisely what is and is not implemented. Keep it accurate when adding features, and do not describe navigation placeholders as finished functionality.
+MonitorHub is a native Windows (x64 only) monitoring app: a WinUI 3 desktop UI, a separate Windows service engine, and a WPF installer. C# / .NET 10 (SDK pinned to 10.0.405 in `global.json`). README.md states precisely what is and is not implemented. Keep it accurate when adding features, and do not describe navigation placeholders as finished functionality.
 
 ## Commands
 
@@ -62,17 +62,3 @@ Each of these broke the installed product without failing the build:
 - **ACLs.** Use SIDs (`*S-1-5-19` LocalService, `*S-1-5-32-544` Administrators, `*S-1-5-18` SYSTEM, `*S-1-5-32-545` Users) with `icacls`, never account names. Account names are localized.
 - **Stale binaries.** `dotnet build` of a single project with `-p:Platform=x64` and no `-r` writes to `bin\x64\Release\<tfm>\`, not `...\<tfm>\win-x64\`. Make sure you run the exe you just built.
 - **Testing Setup without UAC.** `$env:__COMPAT_LAYER='RunAsInvoker'` launches the requireAdministrator exe unelevated to check that the window opens. Installing still needs real elevation.
-
-## Current status and handoff (2026-12-06)
-
-- **Verified:** solution build with 0 warnings, 21/21 tests, locked restore. Setup built with `dotnet publish` opens, passes its payload check, and installed successfully on the dev machine (Windows 11 build 26300). The service is running as LocalService from `C:\Program Files\MonitorHub\Engine`, the app connects over the pipe, and both databases are being written.
-- **Git:** the WiX-to-WPF installer switch, the new pages/integrations and the fixes above are committed and merged into `main` (commit `85e634b`). Start new work from `main`.
-
-Open items, roughly by priority:
-
-1. `My Computer refresh failed: COMException` was logged once after install (`MyComputerPage.xaml.cs` `RefreshAsync`; the catch logs only the type). Reproduce and find which call throws.
-2. Upgrade path: Setup does not close a running `MonitorHub.App.exe` before copying, so locked files can fail an upgrade. Detect the running app and ask the user to close it.
-3. Uninstall, upgrade and clean-machine testing, including the keep/remove-history choice in `Uninstall-MonitorHub.ps1`.
-4. Sensor coverage under LocalService is lower than with an admin or user account (LibreHardwareMonitor). Document it per sensor or decide on the service account deliberately.
-5. Version `0.2.2` is hardcoded in both `MonitorHub.Setup.csproj` and `RegisterUninstaller` in `MainWindow.xaml.cs`. Use one source.
-6. Code signing, SmartScreen, and the README "Manual publishing checklist".

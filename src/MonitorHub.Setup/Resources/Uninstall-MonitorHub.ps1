@@ -14,14 +14,15 @@ $answer = [System.Windows.Forms.MessageBox]::Show(
 if ($answer -eq [System.Windows.Forms.DialogResult]::Cancel) { exit 0 }
 $installRoot = Split-Path -Parent $PSCommandPath
 $serviceName = 'MonitorHub.Engine'
-& sc.exe stop $serviceName *> $null
+$sc = Join-Path ([Environment]::SystemDirectory) 'sc.exe'
+& $sc stop $serviceName *> $null
 $deadline = (Get-Date).AddSeconds(20)
 while ((Get-Date) -lt $deadline) {
     $service = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
     if (-not $service -or $service.Status -eq 'Stopped') { break }
     Start-Sleep -Milliseconds 400
 }
-& sc.exe delete $serviceName *> $null
+& $sc delete $serviceName *> $null
 Remove-Item -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MonitorHub' -Recurse -Force -ErrorAction SilentlyContinue
 $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'MonitorHub.lnk'
 Remove-Item -LiteralPath $shortcut -Force -ErrorAction SilentlyContinue
