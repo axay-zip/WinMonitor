@@ -32,12 +32,12 @@ This build does **not** yet implement SNMP interface polling/OID walks/device di
 ## Supported platforms
 
 - Desktop and monitoring service: Windows x64, minimum target Windows 10 version 1809 (build 17763); Windows 11 recommended.
-- Build: Windows x64, .NET SDK 10.0.404 from `global.json`, Windows SDK reference packages, network access for restore.
+- Build: Windows x64, .NET SDK 10.0.405 from `global.json`, Windows SDK reference packages, network access for restore.
 - Linux/Raspberry Pi are not yet monitored in this build.
 
 ## Requirements
 
-- Development: Windows x64, .NET SDK 10.0.404, Windows SDK targeting pack 10.0.26100, and NuGet access.
+- Development: Windows x64, .NET SDK 10.0.405, Windows SDK targeting pack 10.0.26100, and NuGet access.
 - Running the app directly: Windows x64. The app is self-contained for .NET and Windows App SDK when published by the installer.
 - Installing the service-based setup requires administrator approval for machine-wide service registration. Ordinary use of the UI/local metrics does not require admin elevation; some hardware sensors may be unavailable without elevated/provider-specific permissions.
 

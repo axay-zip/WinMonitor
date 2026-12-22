@@ -2,7 +2,7 @@
 
 Guidance for coding agents (Codex, Claude Code and others) working in this repository. `CLAUDE.md` imports this file, so keep this file as the single source of truth.
 
-MonitorHub is a native Windows (x64 only) monitoring app: a WinUI 3 desktop UI, a separate Windows service engine, and a WPF installer. C# / .NET 10 (SDK pinned to 10.0.404 in `global.json`). README.md states precisely what is and is not implemented. Keep it accurate when adding features, and do not describe navigation placeholders as finished functionality.
+MonitorHub is a native Windows (x64 only) monitoring app: a WinUI 3 desktop UI, a separate Windows service engine, and a WPF installer. C# / .NET 10 (SDK pinned to 10.0.405 in `global.json`). README.md states precisely what is and is not implemented. Keep it accurate when adding features, and do not describe navigation placeholders as finished functionality.
 
 ## Commands
 
